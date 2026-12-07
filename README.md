@@ -50,5 +50,3 @@ Search: `GET /api/employees?search=nagar`
 
 ## Request flow
 React form -> Axios HTTP request -> EmployeeController -> EmployeeService -> EmployeeRepository -> Spring Data JPA/Hibernate -> MySQL.
-
-Be ready to explain each class and trace one request end-to-end. Do not claim features you have not implemented and tested.
