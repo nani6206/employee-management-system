@@ -5,7 +5,7 @@ This repository contains a React/Vite frontend and a Spring Boot/MySQL backend.
 ## Deployment layout
 
 - Frontend: Vercel (project root: `frontend`)
-- Backend: Render Docker web service (Dockerfile: `backend/Dockerfile`)
+- Backend: Render Docker web service (service root: `backend`)
 - Database: Railway MySQL (use a persistent volume)
 
 Free hosting plans can sleep, have limited resources, and may change. Check each provider's current pricing before creating resources.
@@ -28,8 +28,9 @@ Use the exact host, port, and database name Railway provides.
 1. Sign in at https://render.com/ and connect GitHub.
 2. Choose **New > Web Service**, then select `nani6206/employee-management-system`.
 3. Choose Docker as the runtime.
-4. Set the Dockerfile path to `backend/Dockerfile` (leave the repository root as the build context).
-5. Add these environment variables:
+4. Set **Root Directory** to `backend`; use `Dockerfile` as the Dockerfile path.
+5. In Railway, generate/use the MySQL **TCP Proxy** host and port for connections from Render. Do not use Railway's private/internal hostname because Render is hosted outside Railway.
+6. Add these environment variables:
 
 | Key | Value |
 | --- | --- |
@@ -38,7 +39,7 @@ Use the exact host, port, and database name Railway provides.
 | `DB_PASSWORD` | Railway MySQL password |
 | `APP_CORS_ORIGIN` | Your Vercel frontend URL, e.g. `https://your-project.vercel.app` |
 
-6. Deploy and copy the Render URL, e.g. `https://your-api.onrender.com`.
+7. Deploy and copy the Render URL, e.g. `https://your-api.onrender.com`.
 
 Test the API at `https://your-api.onrender.com/api/employees`.
 
