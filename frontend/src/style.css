@@ -1,0 +1,39 @@
+:root { font-family: Inter, system-ui, Arial, sans-serif; color: #172033; background: #f3f6fb; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.container { max-width: 1100px; margin: 42px auto; padding: 0 20px; }
+header { margin-bottom: 26px; }
+.eyebrow { color: #315bd6; font-size: 12px; font-weight: 800; letter-spacing: 2px; }
+h1 { margin: 6px 0; font-size: clamp(28px, 4vw, 38px); }
+h2 { margin: 0 0 18px; font-size: 20px; }
+.subtitle { color: #667085; margin: 5px 0 0; }
+.panel { background: white; border: 1px solid #e4e9f2; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px #1b2b4a0a; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+label { display: flex; flex-direction: column; gap: 7px; color: #344054; font-size: 14px; font-weight: 600; }
+input { width: 100%; border: 1px solid #d0d5dd; border-radius: 8px; padding: 11px 12px; font: inherit; outline: none; }
+input:focus { border-color: #4263eb; box-shadow: 0 0 0 3px #4263eb1a; }
+.full { grid-column: 1 / -1; }
+.actions, .search, .row-actions { display: flex; gap: 8px; align-items: center; }
+button { border: 0; background: #315bd6; color: white; border-radius: 8px; padding: 11px 16px; font-weight: 700; cursor: pointer; }
+button:hover { filter: brightness(.94); }
+.secondary { background: #eef2f8; color: #344054; }
+.danger { background: #fee4e2; color: #b42318; }
+.small { padding: 7px 10px; font-size: 12px; }
+.success { color: #067647; margin-bottom: 0; }
+.error { color: #b42318; margin-bottom: 0; }
+.list-heading { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 18px; }
+.search input { min-width: 190px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+th, td { text-align: left; padding: 13px 12px; border-bottom: 1px solid #eaecf0; font-size: 14px; }
+th { color: #667085; background: #f9fafb; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+.empty { text-align: center; color: #667085; padding: 28px; }
+footer { text-align: center; color: #98a2b3; font-size: 12px; padding: 12px; }
+@media (max-width: 700px) {
+  .container { margin-top: 24px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .full { grid-column: auto; }
+  .list-heading { align-items: stretch; flex-direction: column; }
+  .search { flex-wrap: wrap; }
+  .search input { flex: 1; }
+}
